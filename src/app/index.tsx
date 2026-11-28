@@ -4,8 +4,8 @@ import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ErrorState } from "@/components/ErrorState";
+import { FavoriteHeaderButton } from "@/components/FavoriteHeaderButton";
 import { Loading } from "@/components/Loading";
-import { FavoritesFilterButton } from "@/components/posts/FavoritesFilterButton";
 import { PostCard } from "@/components/posts/PostCard";
 import { PostListEmpty } from "@/components/posts/PostListEmpty";
 import { PostSearchBar } from "@/components/posts/PostSearchBar";
@@ -30,11 +30,12 @@ export default function Index() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <FavoritesFilterButton
+            <FavoriteHeaderButton
               isSelected={favoritesOnly}
               onPress={() => setFavoritesOnly((value) => !value)}
             />
           ),
+          headerTitle: favoritesOnly ? 'Favorite Posts' : 'Posts'
         }}
       />
       {!favoritesOnly && (

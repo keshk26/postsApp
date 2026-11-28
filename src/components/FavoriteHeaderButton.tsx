@@ -3,16 +3,16 @@ import { Pressable } from "react-native";
 
 import colors from "@/theme/colors";
 
-type FavoritesFilterButtonProps = {
+type FavoriteHeaderButtonProps = {
   isSelected: boolean;
   onPress: () => void;
 };
 
-/** Header button that switches between all posts and favorites. */
-export function FavoritesFilterButton({
+/** Star button for a screen header: filled when selected. */
+export function FavoriteHeaderButton({
   isSelected,
   onPress,
-}: FavoritesFilterButtonProps) {
+}: FavoriteHeaderButtonProps) {
   return (
     <Pressable
       onPress={onPress}
