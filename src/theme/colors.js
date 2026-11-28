@@ -7,7 +7,6 @@ module.exports = {
     screen: "#eff6ff", // blue-50 — screen background, a soft brand tint
     card: "#ffffff", // white — cards, sheets
     muted: "#f1f5f9", // slate-100 — pressed states, placeholders, tags
-    brand: "#dbeafe", // blue-100 — light brand background, e.g. post number badge (pair with text-brand-primary)
   },
 
   // Text and icons

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const API_BASE_URL = "https://jsonplaceholder.typicode.com";
+const API_BASE_URL = "https://jsonplaceholder.typicode.com";
 
 /* Axios create api client handler 
   * used for /posts and /comments
