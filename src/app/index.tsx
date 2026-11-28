@@ -1,14 +1,20 @@
-import { FlatList } from "react-native";
+import { useState } from "react";
+import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ErrorState } from "@/components/ErrorState";
 import { Loading } from "@/components/Loading";
 import { PostCard } from "@/components/posts/PostCard";
+import { PostFilter } from "@/components/posts/PostFilter";
+import { PostListEmpty } from "@/components/posts/PostListEmpty";
+import { PostSearchBar } from "@/components/posts/PostSearchBar";
 import { usePosts } from "@/hooks/usePosts";
 
 export default function Index() {
   const insets = useSafeAreaInsets();
-  const { posts, isLoading, error } = usePosts();
+  const [search, setSearch] = useState("");
+  const [favoritesOnly, toggleFavoritesOnly] = useState(false);
+  const { posts, isLoading, error } = usePosts(search, favoritesOnly);
 
   if (isLoading) {
     return <Loading />;
@@ -19,16 +25,23 @@ export default function Index() {
   }
 
   return (
-    <FlatList
-      className="flex-1 bg-surface-screen"
-      contentContainerClassName="gap-3 px-4 pt-4"
-      // Keep the last card clear of the home indicator / Android gesture bar
-      contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
-      data={posts}
-      keyExtractor={(post) => String(post.id)}
-      renderItem={({ item }) => (
-        <PostCard post={item} commentCount={item.commentCount} />
-      )}
-    />
+    <View className="flex-1 bg-surface-screen">
+      <View className="gap-3 p-4">
+        <PostSearchBar value={search} onChangeText={setSearch} />
+        <PostFilter favoritesOnly={favoritesOnly} onChange={toggleFavoritesOnly} />
+      </View>
+      <FlatList
+        className="flex-1"
+        contentContainerClassName="gap-3 px-4 pt-3"
+        contentContainerStyle={{ paddingBottom: insets.bottom }}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        automaticallyAdjustKeyboardInsets
+        data={posts}
+        keyExtractor={(post) => String(post.id)}
+        renderItem={({ item }) => <PostCard post={item} commentCount={item.commentCount} />}
+        ListEmptyComponent={<PostListEmpty message={favoritesOnly ? "No favorite posts found" : "No posts found"} />}
+      />
+    </View>
   );
 }

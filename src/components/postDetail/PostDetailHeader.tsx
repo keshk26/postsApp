@@ -11,9 +11,6 @@ export function PostDetailHeader({ post, commentCount }: PostDetailHeaderProps) 
   return (
     <View className="gap-3">
       <View className="rounded-xl border border-border-subtle bg-surface-card p-4 shadow-sm">
-        <Text className="mb-3 text-xs font-semibold text-brand-primary">
-          User {post.userId}
-        </Text>
         <Text className="mb-2 text-xl font-bold capitalize text-content-primary">
           {post.title}
         </Text>

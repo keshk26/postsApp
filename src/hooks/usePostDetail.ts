@@ -1,24 +1,28 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
 import { getComments } from "@/api/comments";
-import type { PostWithComments } from "@/api/posts";
+import { getPosts } from "@/api/posts";
 
 /** One post and its comments, for the post detail screen. */
 export function usePostDetail(postId: number) {
-  const queryClient = useQueryClient();
+  // Shares the list's cache, and fetches the posts if they are not there yet
+  const postQuery = useQuery({
+    queryKey: ["posts"],
+    queryFn: getPosts,
+    select: (posts) => posts.find((post) => post.id === postId),
+    refetchOnMount: false,
+  });
 
-  const post = queryClient.getQueryData<PostWithComments[]>(["posts"])?.find((p) => p.id === postId);
-
-  // Comments are fetched for this post only, and cached per post.
+  // Comments for individual post
   const commentsQuery = useQuery({
     queryKey: ["comments", postId],
     queryFn: () => getComments(postId),
   });
 
   return {
-    post,
+    post: postQuery.data,
     comments: commentsQuery.data ?? [],
-    isLoading: commentsQuery.isPending,
-    error: commentsQuery.error,
+    isLoading: postQuery.isPending || commentsQuery.isPending,
+    error: postQuery.error ?? commentsQuery.error,
   };
 }

@@ -29,8 +29,7 @@ export default function PostDetail() {
     <FlatList
       className="flex-1 bg-surface-screen"
       contentContainerClassName="gap-3 px-4 pt-4"
-      // Keep the last comment clear of the home indicator / Android gesture bar
-      contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
+      contentContainerStyle={{ paddingBottom: insets.bottom }}
       data={comments}
       keyExtractor={(comment) => String(comment.id)}
       renderItem={({ item }) => <CommentCard comment={item} />}

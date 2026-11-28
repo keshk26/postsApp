@@ -10,7 +10,10 @@ export type Post = {
 
 export type PostWithComments = Post & { comments: Comment[] };
 
-/** All posts, each with its comments embedded, in a single request. */
+
+/** All posts, each with its comments embedded, in a single request. 
+ * @function getPosts
+*/
 export async function getPosts(): Promise<PostWithComments[]> {
   const { data } = await apiClient.get<PostWithComments[]>("/posts", {
     params: { _embed: "comments" },
