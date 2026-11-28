@@ -11,12 +11,12 @@ export function PostDetailHeader({ post, commentCount }: PostDetailHeaderProps) 
   return (
     <View className="gap-3">
       <View className="rounded-xl border border-border-subtle bg-surface-card p-4 shadow-sm">
-        <Text className="mb-2 text-xl font-bold capitalize text-content-primary">
+        <Text className="mb-2 text-xl font-sans-bold capitalize text-content-primary">
           {post.title}
         </Text>
-        <Text className="text-base text-content-secondary">{post.body}</Text>
+        <Text className="font-sans-regular text-base text-content-secondary">{post.body}</Text>
       </View>
-      <Text className="mt-3 text-base font-semibold text-content-primary">
+      <Text className="mt-3 text-base font-sans-semibold text-content-primary">
         {commentCount} {commentCount === 1 ? "Comment" : "Comments"}
       </Text>
     </View>

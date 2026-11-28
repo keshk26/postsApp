@@ -11,7 +11,7 @@ export function PostSearchBar({ value, onChangeText }: PostSearchBarProps) {
   return (
     <View className="flex-row items-center rounded-xl border border-border-subtle bg-surface-card px-4">
       <TextInput
-        className="h-12 flex-1 text-[16px] text-content-primary"
+        className="font-sans-regular h-12 flex-1 text-[16px] text-content-primary"
         value={value}
         onChangeText={onChangeText}
         placeholder="Search posts"
@@ -30,7 +30,7 @@ export function PostSearchBar({ value, onChangeText }: PostSearchBarProps) {
           hitSlop={12}
           className="pl-3"
         >
-          <Text className="text-sm font-medium text-brand-primary">Clear</Text>
+          <Text className="text-sm font-sans-medium text-brand-primary">Clear</Text>
         </Pressable>
       )}
     </View>

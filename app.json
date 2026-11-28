@@ -8,9 +8,11 @@
     "scheme": "postsapp",
     "userInterfaceStyle": "light",
     "ios": {
+      "bundleIdentifier": "com.keshk.postsapp",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.keshk.postsapp",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

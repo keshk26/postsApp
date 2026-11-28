@@ -37,7 +37,7 @@ function FilterButton({ label, isSelected, onPress }: FilterButtonProps) {
       className={`h-11 flex-1 items-center justify-center rounded-xl border ${
         isSelected ? "border-brand-primary bg-brand-primary" : "border-border-subtle bg-surface-card"}`}
     >
-      <Text className={`text-sm font-medium ${isSelected ? "text-content-inverse" : "text-content-secondary"}`}>
+      <Text className={`text-sm font-sans-medium ${isSelected ? "text-content-inverse" : "text-content-secondary"}`}>
         {label}
       </Text>
     </Pressable>
