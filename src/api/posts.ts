@@ -1,4 +1,5 @@
 import { apiClient } from "./client";
+import type { Comment } from "./comments";
 
 export type Post = {
   userId: number;
@@ -7,12 +8,13 @@ export type Post = {
   body: string;
 };
 
-export async function getPosts(): Promise<Post[]> {
-  const { data } = await apiClient.get<Post[]>("/posts");
-  return data;
-}
+export type PostWithComments = Post & { comments: Comment[] };
 
-export async function getPost(id: number): Promise<Post> {
-  const { data } = await apiClient.get<Post>(`/posts/${id}`);
+/** All posts, each with its comments embedded, in a single request. */
+export async function getPosts(): Promise<PostWithComments[]> {
+  const { data } = await apiClient.get<PostWithComments[]>("/posts", {
+    params: { _embed: "comments" },
+  });
+
   return data;
 }
