@@ -1,11 +1,12 @@
+import { Stack } from "expo-router";
 import { useState } from "react";
 import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ErrorState } from "@/components/ErrorState";
 import { Loading } from "@/components/Loading";
+import { FavoritesFilterButton } from "@/components/posts/FavoritesFilterButton";
 import { PostCard } from "@/components/posts/PostCard";
-import { PostFilter } from "@/components/posts/PostFilter";
 import { PostListEmpty } from "@/components/posts/PostListEmpty";
 import { PostSearchBar } from "@/components/posts/PostSearchBar";
 import { usePosts } from "@/hooks/usePosts";
@@ -13,7 +14,7 @@ import { usePosts } from "@/hooks/usePosts";
 export default function Index() {
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState("");
-  const [favoritesOnly, toggleFavoritesOnly] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const { posts, isLoading, error } = usePosts(search, favoritesOnly);
 
   if (isLoading) {
@@ -26,10 +27,21 @@ export default function Index() {
 
   return (
     <View className="flex-1 bg-surface-screen">
-      <View className="gap-3 p-4">
-        <PostSearchBar value={search} onChangeText={setSearch} />
-        <PostFilter favoritesOnly={favoritesOnly} onChange={toggleFavoritesOnly} />
-      </View>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <FavoritesFilterButton
+              isSelected={favoritesOnly}
+              onPress={() => setFavoritesOnly((value) => !value)}
+            />
+          ),
+        }}
+      />
+      {!favoritesOnly && (
+        <View className="px-4 pt-4">
+          <PostSearchBar value={search} onChangeText={setSearch} />
+        </View>
+      )}
       <FlatList
         className="flex-1"
         contentContainerClassName="gap-3 px-4 pt-3"

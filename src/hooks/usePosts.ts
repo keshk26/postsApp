@@ -7,30 +7,30 @@ export type PostWithCommentCount = Post & { commentCount: number };
 
 /**
  * Posts for the posts list, with the number of comments.
- * Search posts by title or body, and optionally keep only favorites
+ * Shows either all favorite posts, or the posts matching the search
  * @function usePosts - posts hook
  */
 export function usePosts(search = "", favoritesOnly = false) {
   const query = useQuery({ queryKey: ["posts"], queryFn: getPosts });
   const favoritePosts = useFavoritesStore((state) => state.favoritePosts);
 
+  // add the comments count to each post
   const posts: PostWithCommentCount[] =
     query.data?.map(({ comments, ...post }) => ({
       ...post,
       commentCount: comments.length,
     })) ?? [];
 
-  const term = search.trim().toLowerCase();
-  let searchedPosts = posts
-  if (term) {
-    searchedPosts = posts.filter((post) =>
-      post.title.toLowerCase().includes(term) ||
-      post.body.toLowerCase().includes(term),
-    )
+  let filteredPosts: PostWithCommentCount[];
+  // Filter by favorites or search term  
+  if (favoritesOnly) {
+    filteredPosts = posts.filter((post) => favoritePosts.includes(post.id));
+  } else {
+    const term = search.trim().toLowerCase();
+    filteredPosts = posts.filter(
+      (post) => post.title.includes(term) || post.body.includes(term),
+    );
   }
-  const filteredPosts = favoritesOnly
-    ? searchedPosts.filter((post) => favoritePosts.includes(post.id))
-    : searchedPosts;
 
   return {
     posts: filteredPosts,
