@@ -25,8 +25,8 @@ React Native Expo app for viewing post and comments built using [JSONPlaceholder
 - [pnpm](https://pnpm.io/installation) - fast, disk efficient package manager
 
 ### Install dependencies
-
 ```bash
+curl -fsSL https://get.pnpm.io | sh -
 pnpm install
 ```
 
