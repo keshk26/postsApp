@@ -8,8 +8,8 @@ import colors from "@/theme/colors";
 /** Root Layout core app entry screen
  * AppBootstrap wrapper loads required libraries for the app
  * Naviagtion Stack renders posts and posts/id
- * 
-*/
+ *
+ */
 export default function RootLayout() {
   return (
     <AppBootstrap>

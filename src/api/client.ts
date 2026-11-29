@@ -2,9 +2,9 @@ import axios from "axios";
 
 const API_BASE_URL = "https://jsonplaceholder.typicode.com";
 
-/* Axios create api client handler 
-  * used for /posts and /comments
-*/
+/* Axios create api client handler
+ * used for /posts and /comments
+ */
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10_000,

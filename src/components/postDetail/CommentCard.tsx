@@ -11,8 +11,12 @@ export function CommentCard({ comment }: { comment: Comment }) {
       <Text className="text-sm font-sans-semibold capitalize text-content-primary">
         {comment.name}
       </Text>
-      <Text className="font-sans-regular mb-2 text-xs text-brand-primary">{comment.email}</Text>
-      <Text className="font-sans-regular text-sm text-content-secondary">{comment.body}</Text>
+      <Text className="font-sans-regular mb-2 text-xs text-brand-primary">
+        {comment.email}
+      </Text>
+      <Text className="font-sans-regular text-sm text-content-secondary">
+        {comment.body}
+      </Text>
     </View>
   );
 }

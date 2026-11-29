@@ -36,7 +36,7 @@ export default function Index() {
               onPress={() => setFavoritesOnly((value) => !value)}
             />
           ),
-          headerTitle: favoritesOnly ? 'Favorite Posts' : 'Posts'
+          headerTitle: favoritesOnly ? "Favorite Posts" : "Posts",
         }}
       />
       {!favoritesOnly && (
@@ -53,8 +53,16 @@ export default function Index() {
         automaticallyAdjustKeyboardInsets
         data={posts}
         keyExtractor={(post) => String(post.id)}
-        renderItem={({ item }) => <PostCard post={item} commentCount={item.commentCount} />}
-        ListEmptyComponent={<PostListEmpty message={favoritesOnly ? "No favorite posts found" : "No posts found"} />}
+        renderItem={({ item }) => (
+          <PostCard post={item} commentCount={item.commentCount} />
+        )}
+        ListEmptyComponent={
+          <PostListEmpty
+            message={
+              favoritesOnly ? "No favorite posts found" : "No posts found"
+            }
+          />
+        }
       />
     </View>
   );

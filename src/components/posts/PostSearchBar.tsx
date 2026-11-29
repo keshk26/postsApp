@@ -33,7 +33,9 @@ export function PostSearchBar({ value, onChangeText }: PostSearchBarProps) {
           hitSlop={12}
           className="pl-3"
         >
-          <Text className="text-sm font-sans-medium text-brand-primary">Clear</Text>
+          <Text className="text-sm font-sans-medium text-brand-primary">
+            Clear
+          </Text>
         </Pressable>
       )}
     </View>

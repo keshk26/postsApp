@@ -9,13 +9,13 @@ React Native Expo app for viewing post and comments built using [JSONPlaceholder
 
 ## Tech stack
 
-| Purpose        | Library                                  |
-| -------------- | ---------------------------------------- |
-| Routing        | Expo Router (file-based)                 |
-| Networking/Data| Axios, TanStack Query                    |
-| Local State    | Zustand, AsyncStorage                    |
-| CSS            | NativeWind (Tailwind CSS 3)              |
-| Font and icons | DM Sans, Ionicons                        |
+| Purpose         | Library                     |
+| --------------- | --------------------------- |
+| Routing         | Expo Router (file-based)    |
+| Networking/Data | Axios, TanStack Query       |
+| Local State     | Zustand, AsyncStorage       |
+| CSS             | NativeWind (Tailwind CSS 3) |
+| Font and icons  | DM Sans, Ionicons           |
 
 ## Running the app
 
@@ -25,6 +25,7 @@ React Native Expo app for viewing post and comments built using [JSONPlaceholder
 - [pnpm](https://pnpm.io/installation) - fast, disk efficient package manager
 
 ### Install dependencies
+
 ```bash
 curl -fsSL https://get.pnpm.io | sh -
 pnpm install
@@ -38,6 +39,16 @@ The app uses a development build. For the first run, build and install it on a s
 pnpm ios      # iOS
 pnpm android  # Android
 ```
+
+## Linting and formatting
+
+```bash
+pnpm lint          # ESLint
+pnpm format        # format all files with Prettier
+pnpm format:check  # check formatting without changing files
+```
+
+A pre-commit hook (Husky and lint-staged) runs ESLint and Prettier on staged files. `pnpm install` sets it up.
 
 ## Project structure
 
@@ -58,21 +69,21 @@ tailwind.config.js        # Tailwind / NativeWind configuration
 
 All network requests
 
-| File          | Contents                                                  |
-| ------------- | --------------------------------------------------------- |
-| `client.ts`   | Shared Axios instance.                                    |
-| `posts.ts`    | `getPosts()` and `getPost(id)`                            |
-| `comments.ts` | `getComments(postId)`                                     |
+| File          | Contents                       |
+| ------------- | ------------------------------ |
+| `client.ts`   | Shared Axios instance.         |
+| `posts.ts`    | `getPosts()` and `getPost(id)` |
+| `comments.ts` | `getComments(postId)`          |
 
 ### `src/app/`
 
 Layout and core screens
 
-| File              | Route         | Contents                                   |
-| ----------------- | ------------- | ------------------------------------------ |
-| `_layout.tsx`     | (root layout) | Stack navigator, header styles, status bar |
-| `index.tsx`       | `/`           | Posts list, search and favorites filter    |
-| `posts/[id].tsx`  | `/posts/:id`  | A post and its comments                    |
+| File             | Route         | Contents                                   |
+| ---------------- | ------------- | ------------------------------------------ |
+| `_layout.tsx`    | (root layout) | Stack navigator, header styles, status bar |
+| `index.tsx`      | `/`           | Posts list, search and favorites filter    |
+| `posts/[id].tsx` | `/posts/:id`  | A post and its comments                    |
 
 ### `src/components/`
 
@@ -99,11 +110,13 @@ Local stored client state
 
 Shared data types, `post.ts`, `comment.ts`
 
-
 ### Theme and Tailwind
 
 Components are styled with Tailwind classes through the `className` prop. The color palette is defined in the tailwind config and theme colors.
 
 - `src/theme/colors.js` – the color palette, grouped into `surface`, `content`, `border`, `brand` and `status`. Use these named colors rather than hex values. Colors are available as classes, such as `bg-surface-card`, `text-content-primary` or `border-border-subtle`.
 - `tailwind.config.js` – adds the palette and the DM Sans font families to the Tailwind theme. DM Sans font has the following family classes `font-sans-regular`, `font-sans-medium`, `font-sans-semibold` and `font-sans-bold`.
+
+```
+
 ```

@@ -19,7 +19,10 @@ export function PostCard({ post, commentCount }: PostCardProps) {
           <Text className="mb-1 text-base font-sans-semibold capitalize text-content-primary">
             {post.title}
           </Text>
-          <Text className="font-sans-regular text-sm text-content-secondary" numberOfLines={3}>
+          <Text
+            className="font-sans-regular text-sm text-content-secondary"
+            numberOfLines={3}
+          >
             {post.body}
           </Text>
           <Text className="mt-3 border-t border-border-subtle pt-3 text-xs font-sans-medium text-content-secondary">

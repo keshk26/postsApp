@@ -21,12 +21,16 @@ export function usePosts(search = "", favoritesOnly = false) {
     })) ?? [];
 
   let filteredPosts: PostWithCommentCount[];
-  // Filter by favorites or search term  
+  // Filter by favorites or search term
   if (favoritesOnly) {
     filteredPosts = posts.filter((post) => favoritePosts.includes(post.id));
   } else {
     const term = search.trim().toLowerCase();
-    filteredPosts = posts.filter((post) => post.title.toLowerCase().includes(term) || post.body.toLowerCase().includes(term));
+    filteredPosts = posts.filter(
+      (post) =>
+        post.title.toLowerCase().includes(term) ||
+        post.body.toLowerCase().includes(term),
+    );
   }
 
   return {

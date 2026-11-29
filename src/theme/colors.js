@@ -1,6 +1,5 @@
 // Color Palette
 
-
 module.exports = {
   // Backgrounds
   surface: {
