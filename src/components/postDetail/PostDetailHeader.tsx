@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 
-import type { Post } from "@/api/posts";
+import type { Post } from "@/types/post";
 
 type PostDetailHeaderProps = {
   post: Post;

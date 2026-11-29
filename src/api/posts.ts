@@ -1,15 +1,5 @@
+import type { Post, PostWithComments } from "@/types/post";
 import { apiClient } from "./client";
-import type { Comment } from "./comments";
-
-export type Post = {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
-};
-
-export type PostWithComments = Post & { comments: Comment[] };
-
 
 /** All posts api
  * each post with comments embedded for the comments count

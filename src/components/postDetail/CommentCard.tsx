@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 
-import type { Comment } from "@/api/comments";
+import type { Comment } from "@/types/comment";
 
 export function CommentCard({ comment }: { comment: Comment }) {
   return (

@@ -1,7 +1,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { getComments } from "@/api/comments";
-import { getPost, type PostWithComments } from "@/api/posts";
+import { getPost } from "@/api/posts";
+import type { PostWithComments } from "@/types/post";
 
 /** Hook gets one post and its comments, for the post detail screen. */
 export function usePostDetail(postId: number) {

@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { getPosts, type Post } from "@/api/posts";
+import { getPosts } from "@/api/posts";
 import { useFavoritesStore } from "@/stores/useFavoritesStore";
-
-type PostWithCommentCount = Post & { commentCount: number };
+import type { PostWithCommentCount } from "@/types/post";
 
 /**
  * Posts for the posts list, with the number of comments.

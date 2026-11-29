@@ -1,12 +1,5 @@
+import type { Comment } from "@/types/comment";
 import { apiClient } from "./client";
-
-export type Comment = {
-  postId: number;
-  id: number;
-  name: string;
-  email: string;
-  body: string;
-};
 
 /** The comments for one post. 
  * @function getComments

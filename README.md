@@ -1,56 +1,111 @@
-# Welcome to your Expo app 👋
+# postsApp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native Expo app for viewing post and comments built using [JSONPlaceholder](https://jsonplaceholder.typicode.com)
 
-## Get started
+- List of posts with comment counts
+- Search posts by title or body
+- View post detail screen with comments
+- Save and view favorite posts
 
-1. Install dependencies
+## Tech stack
 
-   ```bash
-   npm install
-   ```
+| Purpose        | Library                                  |
+| -------------- | ---------------------------------------- |
+| Routing        | Expo Router (file-based)                 |
+| Netorking/Data | Axios, TanStack Query                    |
+| Local State    | Zustand, AsyncStorage                    |
+| CSS            | NativeWind (Tailwind CSS 3)              |
+| Font and icons | DM Sans, Ionicons                        |
 
-2. Start the app
+## Running the app
 
-   ```bash
-   npx expo start
-   ```
+### Prerequisites
 
-In the output, you'll find options to open the app in a
+- Node.js
+- [pnpm](https://pnpm.io/installation)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Install dependencies
 
 ```bash
-npm run reset-project
+pnpm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### Build and run
 
-### Other setup steps
+The app uses a development build. For the first run, build and install it on a simulator, emulator or device:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+pnpm ios      # iOS
+pnpm android  # Android
+```
 
-## Learn more
+## Project structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/
+├── api/                  # HTTP client and requests
+├── app/                  # Core screens and layout navigation (Expo Router)
+├── components/           # Reusable UI componenets
+├── hooks/                # Data hooks and queries used by screens
+├── stores/               # Zustand store (for favorite posts)
+├── theme/                # Color palette
+├── types/                # Post and comment types
+└── global.css            # Tailwind entry point
+tailwind.config.js        # Tailwind / NativeWind configuration
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### `src/api/`
 
-## Join the community
+All network requests. Nothing here depends on React.
 
-Join our community of developers creating universal apps.
+| File          | Contents                                                  |
+| ------------- | --------------------------------------------------------- |
+| `client.ts`   | Shared Axios instance.                                    |
+| `posts.ts`    | `getPosts()` and `getPost(id)`                            |
+| `comments.ts` | `getComments(postId)`                                     |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### `src/app/`
+
+Layout and core screens
+
+| File              | Route         | Contents                                   |
+| ----------------- | ------------- | ------------------------------------------ |
+| `_layout.tsx`     | (root layout) | Stack navigator, header styles, status bar |
+| `index.tsx`       | `/`           | Posts list, search and favorites filter    |
+| `posts/[id].tsx`  | `/posts/:id`  | A post and its comments                    |
+
+### `src/components/`
+
+UI child components used by the screens
+
+- **Top level** – shared UI: `AppBootstrap`, `Loading`, `ErrorState` and `FavoriteHeaderButton`
+- **`posts/`** – posts list: `PostCard`, `PostSearchBar` and `PostListEmpty`
+- **`postDetail/`** – detail screen: `PostDetailHeader` and `CommentCard`
+
+### `src/hooks/`
+
+Hooks that fetch data with `useQuery` and format it for a screen. Each returns the data along with `isLoading` and `error` state.
+
+- `usePosts(search, favoritesOnly)` – all posts with comment counts
+- `usePostDetail(postId)` – one post and its comments
+
+### `src/stores/`
+
+Local stored client state
+
+- `useFavoritesStore.ts` – the IDs of favorite posts. The list is persisted to AsyncStorage under the `favorites` key;
+
+### `src/types/`
+
+Shared data types, `post.ts`, `comment.ts`
+
+
+### Theme and Tailwind
+
+Components are styled with Tailwind classes through the `className` prop. The color palette is defined in the tailwind config and theme colors.
+
+- `src/theme/colors.js` – the color palette, grouped into `surface`, `content`, `border`, `brand` and `status`. Use these named colors rather than hex values. Colors are available as classes, such as `bg-surface-card`, `text-content-primary` or `border-border-subtle`.
+- `tailwind.config.js` – adds the palette and the DM Sans font families to the Tailwind theme. DM Sans font has the following family classes `font-sans-regular`, `font-sans-medium`, `font-sans-semibold` and `font-sans-bold`.
+
+```
+
