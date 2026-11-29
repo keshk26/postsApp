@@ -19,7 +19,7 @@ export function AppBootstrap({ children }: { children: ReactNode }) {
     DMSans_400Regular,
     DMSans_500Medium,
     DMSans_600SemiBold,
-    DMSans_700Bold,
+    DMSans_700Bold
   });
 
   useEffect(() => {

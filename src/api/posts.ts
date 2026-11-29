@@ -7,7 +7,7 @@ import { apiClient } from "./client";
  */
 export async function getPosts(): Promise<PostWithComments[]> {
   const { data } = await apiClient.get<PostWithComments[]>("/posts", {
-    params: { _embed: "comments" },
+    params: { _embed: "comments" }
   });
 
   return data;

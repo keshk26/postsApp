@@ -36,7 +36,7 @@ export default function Index() {
               onPress={() => setFavoritesOnly((value) => !value)}
             />
           ),
-          headerTitle: favoritesOnly ? "Favorite Posts" : "Posts",
+          headerTitle: favoritesOnly ? "Favorite Posts" : "Posts"
         }}
       />
       {!favoritesOnly && (

@@ -11,7 +11,7 @@ type FavoriteHeaderButtonProps = {
 // Favorite filter button for screen header
 export function FavoriteHeaderButton({
   isSelected,
-  onPress,
+  onPress
 }: FavoriteHeaderButtonProps) {
   return (
     <Pressable

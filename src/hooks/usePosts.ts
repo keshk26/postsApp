@@ -17,7 +17,7 @@ export function usePosts(search = "", favoritesOnly = false) {
   const posts: PostWithCommentCount[] =
     query.data?.map(({ comments, ...post }) => ({
       ...post,
-      commentCount: comments.length,
+      commentCount: comments.length
     })) ?? [];
 
   let filteredPosts: PostWithCommentCount[];
@@ -29,13 +29,13 @@ export function usePosts(search = "", favoritesOnly = false) {
     filteredPosts = posts.filter(
       (post) =>
         post.title.toLowerCase().includes(term) ||
-        post.body.toLowerCase().includes(term),
+        post.body.toLowerCase().includes(term)
     );
   }
 
   return {
     posts: filteredPosts,
     isLoading: query.isPending,
-    error: query.error,
+    error: query.error
   };
 }

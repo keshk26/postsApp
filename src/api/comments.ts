@@ -7,7 +7,7 @@ import { apiClient } from "./client";
  */
 export async function getComments(postId: number): Promise<Comment[]> {
   const { data } = await apiClient.get<Comment[]>("/comments", {
-    params: { postId },
+    params: { postId }
   });
   return data;
 }

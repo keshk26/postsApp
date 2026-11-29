@@ -20,9 +20,9 @@ export default function RootLayout() {
           headerTintColor: colors.content.inverse,
           headerTitleStyle: {
             color: colors.content.inverse,
-            fontFamily: "DMSans_600SemiBold",
+            fontFamily: "DMSans_600SemiBold"
           },
-          contentStyle: { backgroundColor: colors.surface.screen },
+          contentStyle: { backgroundColor: colors.surface.screen }
         }}
       >
         <Stack.Screen name="index" options={{ title: "Posts" }} />

@@ -16,7 +16,7 @@ export function PostCard({ post, commentCount }: PostCardProps) {
     <View>
       <Link href={{ pathname: "/posts/[id]", params: { id: post.id } }} asChild>
         <Pressable className="rounded-xl border border-border-subtle bg-surface-card p-4 shadow-sm active:bg-surface-muted">
-          <Text className="mb-1 text-base font-sans-semibold capitalize text-content-primary">
+          <Text className="mb-1 font-sans-semibold text-base capitalize text-content-primary">
             {post.title}
           </Text>
           <Text
@@ -25,7 +25,7 @@ export function PostCard({ post, commentCount }: PostCardProps) {
           >
             {post.body}
           </Text>
-          <Text className="mt-3 border-t border-border-subtle pt-3 text-xs font-sans-medium text-content-secondary">
+          <Text className="mt-3 border-t border-border-subtle pt-3 font-sans-medium text-xs text-content-secondary">
             {commentCount} {commentCount === 1 ? "comment" : "comments"}
           </Text>
         </Pressable>
@@ -37,7 +37,7 @@ export function PostCard({ post, commentCount }: PostCardProps) {
 
 function FavoriteButton({ postId }: { postId: number }) {
   const isFavorite = useFavoritesStore((state) =>
-    state.favoritePosts.includes(postId),
+    state.favoritePosts.includes(postId)
   );
   const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
 

@@ -18,7 +18,7 @@ export default function PostDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { post, comments, isLoading, error } = usePostDetail(Number(id));
   const isFavorite = useFavoritesStore((state) =>
-    state.favoritePosts.includes(Number(id)),
+    state.favoritePosts.includes(Number(id))
   );
   const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
 
@@ -43,7 +43,7 @@ export default function PostDetail() {
               isSelected={isFavorite}
               onPress={() => toggleFavorite(post.id)}
             />
-          ),
+          )
         }}
       />
       <FlatList

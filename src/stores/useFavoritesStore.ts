@@ -15,16 +15,16 @@ export const useFavoritesStore = create<FavoritesState>()(
         set(({ favoritePosts }) => {
           if (favoritePosts.includes(postId)) {
             return {
-              favoritePosts: favoritePosts.filter((id) => id !== postId),
+              favoritePosts: favoritePosts.filter((id) => id !== postId)
             };
           }
           return { favoritePosts: [...favoritePosts, postId] };
-        }),
+        })
     }),
     {
       // Storage key; changing it loses the saved favorites
       name: "favorites",
-      storage: createJSONStorage(() => AsyncStorage),
-    },
-  ),
+      storage: createJSONStorage(() => AsyncStorage)
+    }
+  )
 );

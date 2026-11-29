@@ -1,1 +1,14 @@
-{}
+{
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindAttributes": ["contentContainerClassName"],
+  "printWidth": 80,
+  "tabWidth": 2,
+  "semi": true,
+  "singleQuote": false,
+  "jsxSingleQuote": false,
+  "trailingComma": "none",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "arrowParens": "always",
+  "endOfLine": "auto"
+}

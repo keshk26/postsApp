@@ -21,7 +21,7 @@ export function usePostDetail(postId: number) {
     queryKey: ["post", postId],
     queryFn: () => getPost(postId),
     initialData: findCachedPost,
-    staleTime: Infinity,
+    staleTime: Infinity
   });
 
   /* Get the comments from the cached posts list
@@ -31,13 +31,13 @@ export function usePostDetail(postId: number) {
     queryKey: ["comments", postId],
     queryFn: () => getComments(postId),
     initialData: () => findCachedPost()?.comments,
-    staleTime: Infinity,
+    staleTime: Infinity
   });
 
   return {
     post: postQuery.data,
     comments: commentsQuery.data ?? [],
     isLoading: postQuery.isPending || commentsQuery.isPending,
-    error: postQuery.error ?? commentsQuery.error,
+    error: postQuery.error ?? commentsQuery.error
   };
 }

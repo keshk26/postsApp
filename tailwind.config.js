@@ -10,9 +10,9 @@ module.exports = {
         "sans-regular": ["DMSans_400Regular"],
         "sans-medium": ["DMSans_500Medium"],
         "sans-semibold": ["DMSans_600SemiBold"],
-        "sans-bold": ["DMSans_700Bold"],
-      },
-    },
+        "sans-bold": ["DMSans_700Bold"]
+      }
+    }
   },
-  plugins: [],
+  plugins: []
 };
