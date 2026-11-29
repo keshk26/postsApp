@@ -8,23 +8,30 @@ import type { PostWithComments } from "@/types/post";
 export function usePostDetail(postId: number) {
   const queryClient = useQueryClient();
 
+  // The cached posts list with its comments embedded
+  const findCachedPost = () =>
+    queryClient
+      .getQueryData<PostWithComments[]>(["posts"])
+      ?.find((post) => post.id === postId);
+
   /* Get individual post from the cached posts list
     If not cached, fetches the individual post
   */
   const postQuery = useQuery({
     queryKey: ["post", postId],
     queryFn: () => getPost(postId),
-    initialData: () =>
-      queryClient
-        .getQueryData<PostWithComments[]>(["posts"])
-        ?.find((post) => post.id === postId),
+    initialData: findCachedPost,
     staleTime: Infinity,
   });
 
-  // Comments for individual post
+  /* Get the comments from the cached posts list
+    If not cached, fetches the comments for the post
+  */
   const commentsQuery = useQuery({
     queryKey: ["comments", postId],
     queryFn: () => getComments(postId),
+    initialData: () => findCachedPost()?.comments,
+    staleTime: Infinity,
   });
 
   return {
