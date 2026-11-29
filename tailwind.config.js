@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       colors: require("./src/theme/colors"),
-      // One family per weight; names match the useFonts keys in _layout.tsx
+      // One family per weight; names match the useFonts keys in AppBootstrap.tsx
       fontFamily: {
         "sans-regular": ["DMSans_400Regular"],
         "sans-medium": ["DMSans_500Medium"],

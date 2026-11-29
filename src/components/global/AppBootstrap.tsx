@@ -10,7 +10,7 @@ import { type ReactNode, useEffect } from "react";
 // Keep the splash screen up until the fonts are ready
 SplashScreen.preventAutoHideAsync();
 
-// Tanstack Query initialze query client provider
+// Tanstack Query initialize query client provider
 const queryClient = new QueryClient();
 
 /** Gets the app ready to launch - fonts, splash screen and providers. */

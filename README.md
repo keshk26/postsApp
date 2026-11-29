@@ -12,7 +12,7 @@ React Native Expo app for viewing post and comments built using [JSONPlaceholder
 | Purpose        | Library                                  |
 | -------------- | ---------------------------------------- |
 | Routing        | Expo Router (file-based)                 |
-| Netorking/Data | Axios, TanStack Query                    |
+| Networking/Data| Axios, TanStack Query                    |
 | Local State    | Zustand, AsyncStorage                    |
 | CSS            | NativeWind (Tailwind CSS 3)              |
 | Font and icons | DM Sans, Ionicons                        |
@@ -45,7 +45,7 @@ pnpm android  # Android
 src/
 ├── api/                  # HTTP client and requests
 ├── app/                  # Core screens and layout navigation (Expo Router)
-├── components/           # Reusable UI componenets
+├── components/           # Reusable UI components
 ├── hooks/                # Data hooks and queries used by screens
 ├── stores/               # Zustand store (for favorite posts)
 ├── theme/                # Color palette

@@ -17,6 +17,7 @@ export function FavoriteHeaderButton({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityLabel="Favorite"
       accessibilityState={{ selected: isSelected }}
       className="h-9 w-9 items-center justify-center"
     >

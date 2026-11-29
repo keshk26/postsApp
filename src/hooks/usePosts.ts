@@ -26,9 +26,7 @@ export function usePosts(search = "", favoritesOnly = false) {
     filteredPosts = posts.filter((post) => favoritePosts.includes(post.id));
   } else {
     const term = search.trim().toLowerCase();
-    filteredPosts = posts.filter(
-      (post) => post.title.includes(term) || post.body.includes(term),
-    );
+    filteredPosts = posts.filter((post) => post.title.toLowerCase().includes(term) || post.body.toLowerCase().includes(term));
   }
 
   return {
