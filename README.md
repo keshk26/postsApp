@@ -22,7 +22,7 @@ React Native Expo app for viewing post and comments built using [JSONPlaceholder
 ### Prerequisites
 
 - Node.js
-- [pnpm](https://pnpm.io/installation)
+- [pnpm](https://pnpm.io/installation) - fast, disk efficient package manager
 
 ### Install dependencies
 
@@ -56,7 +56,7 @@ tailwind.config.js        # Tailwind / NativeWind configuration
 
 ### `src/api/`
 
-All network requests. Nothing here depends on React.
+All network requests
 
 | File          | Contents                                                  |
 | ------------- | --------------------------------------------------------- |
@@ -93,7 +93,7 @@ Hooks that fetch data with `useQuery` and format it for a screen. Each returns t
 
 Local stored client state
 
-- `useFavoritesStore.ts` – the IDs of favorite posts. The list is persisted to AsyncStorage under the `favorites` key;
+- `useFavoritesStore.ts` – the IDs of favorite posts. The list is persisted to AsyncStorage under the `favorites` key
 
 ### `src/types/`
 
@@ -106,6 +106,4 @@ Components are styled with Tailwind classes through the `className` prop. The co
 
 - `src/theme/colors.js` – the color palette, grouped into `surface`, `content`, `border`, `brand` and `status`. Use these named colors rather than hex values. Colors are available as classes, such as `bg-surface-card`, `text-content-primary` or `border-border-subtle`.
 - `tailwind.config.js` – adds the palette and the DM Sans font families to the Tailwind theme. DM Sans font has the following family classes `font-sans-regular`, `font-sans-medium`, `font-sans-semibold` and `font-sans-bold`.
-
 ```
-
