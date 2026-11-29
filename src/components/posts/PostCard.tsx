@@ -32,7 +32,6 @@ export function PostCard({ post, commentCount }: PostCardProps) {
   );
 }
 
-// A sibling of the card's link, not a child, so pressing it never opens the post
 function FavoriteButton({ postId }: { postId: number }) {
   const isFavorite = useFavoritesStore((state) =>
     state.favoritePosts.includes(postId),

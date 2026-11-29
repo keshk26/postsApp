@@ -2,11 +2,15 @@ import "../global.css";
 
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { AppBootstrap } from "@/components/AppBootstrap";
+import { AppBootstrap } from "@/components/global/AppBootstrap";
 import colors from "@/theme/colors";
 
+/** Root Layout core app entry screen
+ * AppBootstrap wrapper loads required libraries for the app
+ * Naviagtion Stack renders posts and posts/id
+ * 
+*/
 export default function RootLayout() {
-  // AppBootstrap loads required libraries for the app
   return (
     <AppBootstrap>
       <StatusBar style="light" />

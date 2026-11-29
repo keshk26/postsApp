@@ -7,6 +7,9 @@ type PostDetailHeaderProps = {
   commentCount: number;
 };
 
+/**
+ * Post detail header displaying the post information
+ */
 export function PostDetailHeader({ post, commentCount }: PostDetailHeaderProps) {
   return (
     <View className="gap-3">

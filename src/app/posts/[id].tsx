@@ -2,14 +2,17 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { FlatList } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ErrorState } from "@/components/ErrorState";
-import { FavoriteHeaderButton } from "@/components/FavoriteHeaderButton";
-import { Loading } from "@/components/Loading";
+import { ErrorState } from "@/components/global/ErrorState";
+import { FavoriteHeaderButton } from "@/components/global/FavoriteHeaderButton";
+import { Loading } from "@/components/global/Loading";
 import { CommentCard } from "@/components/postDetail/CommentCard";
 import { PostDetailHeader } from "@/components/postDetail/PostDetailHeader";
 import { usePostDetail } from "@/hooks/usePostDetail";
 import { useFavoritesStore } from "@/stores/useFavoritesStore";
 
+/**
+ * Post Detail screen that renders individual post
+ */
 export default function PostDetail() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();

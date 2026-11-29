@@ -3,14 +3,15 @@ import { useState } from "react";
 import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ErrorState } from "@/components/ErrorState";
-import { FavoriteHeaderButton } from "@/components/FavoriteHeaderButton";
-import { Loading } from "@/components/Loading";
+import { ErrorState } from "@/components/global/ErrorState";
+import { FavoriteHeaderButton } from "@/components/global/FavoriteHeaderButton";
+import { Loading } from "@/components/global/Loading";
 import { PostCard } from "@/components/posts/PostCard";
 import { PostListEmpty } from "@/components/posts/PostListEmpty";
 import { PostSearchBar } from "@/components/posts/PostSearchBar";
 import { usePosts } from "@/hooks/usePosts";
 
+// Core screen displaying all posts
 export default function Index() {
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState("");

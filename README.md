@@ -78,7 +78,7 @@ Layout and core screens
 
 UI child components used by the screens
 
-- **Top level** – shared UI: `AppBootstrap`, `Loading`, `ErrorState` and `FavoriteHeaderButton`
+- **`global/`** – shared UI: `AppBootstrap`, `Loading`, `ErrorState` and `FavoriteHeaderButton`
 - **`posts/`** – posts list: `PostCard`, `PostSearchBar` and `PostListEmpty`
 - **`postDetail/`** – detail screen: `PostDetailHeader` and `CommentCard`
 

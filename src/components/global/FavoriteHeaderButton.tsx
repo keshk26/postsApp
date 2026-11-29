@@ -8,7 +8,7 @@ type FavoriteHeaderButtonProps = {
   onPress: () => void;
 };
 
-/** Star button for a screen header: filled when selected. */
+// Favorite filter button for screen header
 export function FavoriteHeaderButton({
   isSelected,
   onPress,

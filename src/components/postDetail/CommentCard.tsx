@@ -2,6 +2,9 @@ import { Text, View } from "react-native";
 
 import type { Comment } from "@/types/comment";
 
+/**
+ * Comment card used in the post detail screen
+ */
 export function CommentCard({ comment }: { comment: Comment }) {
   return (
     <View className="rounded-xl border border-border-subtle bg-surface-card p-4">

@@ -24,7 +24,6 @@ export function AppBootstrap({ children }: { children: ReactNode }) {
   });
 
   useEffect(() => {
-    // On error, carry on with the system font
     if (loaded || error) {
       SplashScreen.hideAsync();
     }
