@@ -20,8 +20,6 @@ React Native Expo app for viewing post and comments built using [JSONPlaceholder
 ## Running the app
 
 ### Prerequisites
-
-- Node.js
 - [pnpm](https://pnpm.io/installation) - fast, disk efficient package manager
 
 ### Install dependencies
