@@ -12,7 +12,7 @@ import { PostSearchBar } from "@/components/posts/PostSearchBar";
 import { usePosts } from "@/hooks/usePosts";
 
 // Core screen displaying all posts
-export default function Index() {
+const Index = () => {
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState("");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -66,4 +66,6 @@ export default function Index() {
       />
     </View>
   );
-}
+};
+
+export default Index;

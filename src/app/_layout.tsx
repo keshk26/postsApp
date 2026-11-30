@@ -10,7 +10,7 @@ import colors from "@/theme/colors";
  * Naviagtion Stack renders posts and posts/id
  *
  */
-export default function RootLayout() {
+const RootLayout = () => {
   return (
     <AppBootstrap>
       <StatusBar style="light" />
@@ -33,4 +33,6 @@ export default function RootLayout() {
       </Stack>
     </AppBootstrap>
   );
-}
+};
+
+export default RootLayout;

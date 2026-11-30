@@ -9,7 +9,7 @@ import type { PostWithCommentCount } from "@/types/post";
  * Shows either all favorite posts, or the posts matching the search
  * @function usePosts - posts hook
  */
-export function usePosts(search = "", favoritesOnly = false) {
+export const usePosts = (search = "", favoritesOnly = false) => {
   const query = useQuery({ queryKey: ["posts"], queryFn: getPosts });
   const favoritePosts = useFavoritesStore((state) => state.favoritePosts);
 
@@ -38,4 +38,4 @@ export function usePosts(search = "", favoritesOnly = false) {
     isLoading: query.isPending,
     error: query.error
   };
-}
+};

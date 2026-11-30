@@ -10,10 +10,10 @@ type PostDetailHeaderProps = {
 /**
  * Post detail header displaying the post information
  */
-export function PostDetailHeader({
+export const PostDetailHeader = ({
   post,
   commentCount
-}: PostDetailHeaderProps) {
+}: PostDetailHeaderProps) => {
   return (
     <View className="gap-3">
       <View className="rounded-xl border border-border-subtle bg-surface-card p-4 shadow-sm">
@@ -29,4 +29,4 @@ export function PostDetailHeader({
       </Text>
     </View>
   );
-}
+};

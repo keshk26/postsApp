@@ -10,7 +10,7 @@ type PostSearchBarProps = {
 /**
  * Search Bar for searching post by title or body
  */
-export function PostSearchBar({ value, onChangeText }: PostSearchBarProps) {
+export const PostSearchBar = ({ value, onChangeText }: PostSearchBarProps) => {
   return (
     <View className="flex-row items-center rounded-xl border border-border-subtle bg-surface-card px-4">
       <TextInput
@@ -40,4 +40,4 @@ export function PostSearchBar({ value, onChangeText }: PostSearchBarProps) {
       )}
     </View>
   );
-}
+};

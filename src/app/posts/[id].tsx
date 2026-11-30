@@ -13,7 +13,7 @@ import { useFavoritesStore } from "@/stores/useFavoritesStore";
 /**
  * Post Detail screen that renders individual post
  */
-export default function PostDetail() {
+const PostDetail = () => {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { post, comments, isLoading, error } = usePostDetail(Number(id));
@@ -59,4 +59,6 @@ export default function PostDetail() {
       />
     </>
   );
-}
+};
+
+export default PostDetail;

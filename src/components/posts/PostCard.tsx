@@ -11,7 +11,7 @@ type PostCardProps = {
   commentCount: number;
 };
 
-export function PostCard({ post, commentCount }: PostCardProps) {
+export const PostCard = ({ post, commentCount }: PostCardProps) => {
   return (
     <View>
       <Link href={{ pathname: "/posts/[id]", params: { id: post.id } }} asChild>
@@ -33,9 +33,9 @@ export function PostCard({ post, commentCount }: PostCardProps) {
       <FavoriteButton postId={post.id} />
     </View>
   );
-}
+};
 
-function FavoriteButton({ postId }: { postId: number }) {
+const FavoriteButton = ({ postId }: { postId: number }) => {
   const isFavorite = useFavoritesStore((state) =>
     state.favoritePosts.includes(postId)
   );
@@ -53,4 +53,4 @@ function FavoriteButton({ postId }: { postId: number }) {
       />
     </Pressable>
   );
-}
+};

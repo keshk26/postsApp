@@ -5,7 +5,7 @@ import type { Comment } from "@/types/comment";
 /**
  * Comment card used in the post detail screen
  */
-export function CommentCard({ comment }: { comment: Comment }) {
+export const CommentCard = ({ comment }: { comment: Comment }) => {
   return (
     <View className="rounded-xl border border-border-subtle bg-surface-card p-4">
       <Text className="font-sans-semibold text-sm capitalize text-content-primary">
@@ -19,4 +19,4 @@ export function CommentCard({ comment }: { comment: Comment }) {
       </Text>
     </View>
   );
-}
+};

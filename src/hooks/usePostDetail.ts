@@ -5,7 +5,7 @@ import { getPost } from "@/api/posts";
 import type { PostWithComments } from "@/types/post";
 
 /** Hook gets one post and its comments, for the post detail screen. */
-export function usePostDetail(postId: number) {
+export const usePostDetail = (postId: number) => {
   const queryClient = useQueryClient();
 
   // The cached posts list with its comments embedded
@@ -40,4 +40,4 @@ export function usePostDetail(postId: number) {
     isLoading: postQuery.isPending || commentsQuery.isPending,
     error: postQuery.error ?? commentsQuery.error
   };
-}
+};

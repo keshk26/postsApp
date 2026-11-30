@@ -14,7 +14,7 @@ SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
 
 /** Gets the app ready to launch - fonts, splash screen and providers. */
-export function AppBootstrap({ children }: { children: ReactNode }) {
+export const AppBootstrap = ({ children }: { children: ReactNode }) => {
   const [loaded, error] = useFonts({
     DMSans_400Regular,
     DMSans_500Medium,
@@ -35,4 +35,4 @@ export function AppBootstrap({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
-}
+};

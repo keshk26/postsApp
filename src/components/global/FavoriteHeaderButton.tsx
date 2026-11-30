@@ -9,10 +9,10 @@ type FavoriteHeaderButtonProps = {
 };
 
 // Favorite filter button for screen header
-export function FavoriteHeaderButton({
+export const FavoriteHeaderButton = ({
   isSelected,
   onPress
-}: FavoriteHeaderButtonProps) {
+}: FavoriteHeaderButtonProps) => {
   return (
     <Pressable
       onPress={onPress}
@@ -28,4 +28,4 @@ export function FavoriteHeaderButton({
       />
     </Pressable>
   );
-}
+};
