@@ -116,7 +116,3 @@ Components are styled with Tailwind classes through the `className` prop. The co
 
 - `src/theme/colors.js` – the color palette, grouped into `surface`, `content`, `border`, `brand` and `status`. Use these named colors rather than hex values. Colors are available as classes, such as `bg-surface-card`, `text-content-primary` or `border-border-subtle`.
 - `tailwind.config.js` – adds the palette and the DM Sans font families to the Tailwind theme. DM Sans font has the following family classes `font-sans-regular`, `font-sans-medium`, `font-sans-semibold` and `font-sans-bold`.
-
-```
-
-```

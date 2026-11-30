@@ -1,32 +1,30 @@
-// Color Palette
-
 module.exports = {
   // Backgrounds
   surface: {
-    screen: "#eff6ff", // blue-50 — screen background, a soft brand tint
-    card: "#ffffff", // white — cards, sheets
-    muted: "#f1f5f9" // slate-100 — pressed states, placeholders, tags
+    screen: "#eff6ff",
+    card: "#ffffff",
+    muted: "#f1f5f9"
   },
 
   // Text and icons
   content: {
-    primary: "#0f172a", // slate-900 — titles, body text
-    secondary: "#475569", // slate-600 — supporting text
-    inverse: "#ffffff" // white — text on brand backgrounds
+    primary: "#0f172a",
+    secondary: "#475569",
+    inverse: "#ffffff"
   },
 
   // Borders and dividers
   border: {
-    subtle: "#dbeafe" // blue-100 — card outlines, dividers
+    subtle: "#dbeafe"
   },
 
-  // Brand
+  // Brand color: header, links and spinner
   brand: {
-    primary: "#2563eb" // blue-600 — header, links, main buttons, spinner
+    primary: "#2563eb"
   },
 
-  // Feedback
+  // Feedback states, such as errors
   status: {
-    error: "#dc2626" // red-600 — error messages, delete actions
+    error: "#dc2626"
   }
 };
